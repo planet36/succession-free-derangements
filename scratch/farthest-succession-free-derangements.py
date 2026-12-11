@@ -3,9 +3,9 @@
 
 # pylint: disable=invalid-name
 
-"""Print the succession-free derangements of 0..n-1 with the largest circular distance.
+"""Print the succession-free derangements of 0..N-1 with the largest circular distance.
 
-This checks every one of them, so n = 11 takes about 12 seconds and each step up in n takes
+This checks every one of them, so N = 11 takes about 12 seconds and each step up in N takes
 about 10 times as long.
 """
 
