@@ -7,10 +7,9 @@
 
 This checks every one of them, so n = 11 takes about 12 seconds and each step up in n takes
 about 10 times as long.
-
-Usage: python3 scratch/farthest-succession-free-derangements.py [N]
 """
 
+import argparse
 import pathlib
 import sys
 
@@ -19,7 +18,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 # pylint: disable-next=wrong-import-position
 from succession_free_derangements import circular_distance, succession_free_derangements
 
-n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
+parser = argparse.ArgumentParser(description=__doc__.split('\n', 1)[0])
+parser.add_argument('n', nargs='?', type=int, default=10, metavar='N',
+                    help='a nonnegative integer (default: 10)')
+n = parser.parse_args().n
+if n < 0:
+    parser.error(f'N must be nonnegative, not {n}')
+
 best, farthest = -1, []
 for p in succession_free_derangements(n):
     d = circular_distance(p)
