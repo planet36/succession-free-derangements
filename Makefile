@@ -7,6 +7,8 @@ PYTHONDIR ?= $(PREFIX)/lib/python
 
 MODULE = succession_free_derangements.py
 BIN = succession-free-derangements
+LINTED = $(MODULE) $(BIN) tests/test_matrices.py \
+	scratch/farthest-succession-free-derangements.py
 
 # There is nothing to build, but a parent Makefile may run these in every directory it builds.
 all:
@@ -29,9 +31,9 @@ uninstall:
 	@$(RM) --verbose -- "$(DESTDIR)$(PYTHONDIR)/$(MODULE)" "$(DESTDIR)$(BINDIR)/$(BIN)"
 
 lint:
-	-ruff check $(MODULE) $(BIN)
-	-mypy --ignore-missing-imports $(MODULE) $(BIN)
-	-pylint $(MODULE) $(BIN)
+	-ruff check $(LINTED)
+	-mypy --ignore-missing-imports $(LINTED)
+	-pylint $(LINTED)
 
 # https://www.gnu.org/software/make/manual/make.html#Phony-Targets
 .PHONY: all clean install uninstall lint
