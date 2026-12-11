@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: Steven Ward
 # SPDX-License-Identifier: MPL-2.0
 
+# pylint: disable=missing-module-docstring,missing-function-docstring
+
 import functools
 import pathlib
 import subprocess
@@ -132,6 +134,7 @@ def test_format_pads_wide_values():
 
 def test_format_and_parse_edge_cases():
     assert format_matrix([]) == '[]'
+    # pylint: disable-next=use-implicit-booleaness-not-comparison
     assert parse_matrices('') == []
     m = [[-1, 2], [3, -10]]
     assert parse_matrices(format_matrix(m)) == [m]
