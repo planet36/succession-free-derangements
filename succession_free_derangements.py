@@ -123,7 +123,7 @@ def circular_distance(p: Sequence[int]) -> int:
 # Matrices
 
 
-Matrix = list[list[int]]
+type Matrix = list[list[int]]
 
 
 def _check_even(n: int) -> None:

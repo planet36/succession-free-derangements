@@ -17,7 +17,7 @@ The first row is the identity, the last is its reverse, and each row mirrors the
 
 ## Running it
 
-It needs Python 3.10 or later and nothing else.  Run the file directly or with `python3 -m succession_free_derangements`, or run `./succession-free-derangements`, a wrapper that takes the same arguments:
+It needs Python 3.14 or later and nothing else.  Run the file directly or with `python3 -m succession_free_derangements`, or run `./succession-free-derangements`, a wrapper that takes the same arguments:
 
 ```sh
 python3 succession_free_derangements.py permutations 4
