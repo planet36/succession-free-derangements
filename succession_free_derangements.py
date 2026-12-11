@@ -25,8 +25,8 @@ The mirror rule is part of the intended definition, but it does not follow from 
 rules.  Dropping it allows more matrices from n = 8 on, with 8 instead of 4 for n = 8 and 76
 instead of 16 for n = 10.
 
-No such matrix exists for odd ``n``, because the middle row would have to equal its own
-reversal.
+No such matrix exists for odd ``n`` greater than 1, because the middle row would have to equal
+its own reversal.
 
 Run this file, or ``python3 -m succession_free_derangements``, for the command-line interface.
 """
