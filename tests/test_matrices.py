@@ -147,13 +147,13 @@ def test_cli_matrices_output_matches_saved_file(capsys):
 
 
 def test_cli_limit_and_permutations(capsys):
-    main(['matrices', '10', '--limit', '1'])
+    assert main(['matrices', '10', '--limit', '1']) == 0
     assert len(parse_matrices(capsys.readouterr().out)) == 1
 
-    main(['permutations', '4'])
+    assert main(['permutations', '4']) == 0
     assert capsys.readouterr().out == '1 0 3 2\n1 3 0 2\n2 0 3 1\n3 2 1 0\n'
 
-    main(['permutations', '4', '--limit', '2'])
+    assert main(['permutations', '4', '--limit', '2']) == 0
     assert capsys.readouterr().out == '1 0 3 2\n1 3 0 2\n'
 
 
