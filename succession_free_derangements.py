@@ -33,7 +33,7 @@ Run this file, or ``python3 -m succession_free_derangements``, for the command-l
 
 __author__ = 'Steven Ward'
 __license__ = 'MPL-2.0'
-__version__ = '2026-10-19'
+__version__ = '2026-12-11'
 
 import argparse
 import itertools
