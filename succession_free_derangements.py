@@ -277,7 +277,8 @@ def parse_matrices(text: str) -> list[Matrix]:
 def _nonnegative(s: str) -> int:
     try:
         if (v := int(s)) >= 0:
-            return v
+            # islice accepts no stop above sys.maxsize.
+            return min(v, sys.maxsize)
     except ValueError:
         pass
     raise argparse.ArgumentTypeError(f'must be a nonnegative integer, not {s!r}')

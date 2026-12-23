@@ -197,6 +197,11 @@ def test_cli_reports_bad_limit(capsys, limit):
     assert 'nonnegative integer' in capsys.readouterr().err
 
 
+def test_cli_accepts_a_limit_above_maxsize(capsys):
+    assert main(['permutations', '4', '--limit', str(sys.maxsize + 1)]) == 0
+    assert len(capsys.readouterr().out.splitlines()) == 4
+
+
 def test_cli_exits_quietly_when_the_pipe_closes():
     script = ROOT / 'succession_free_derangements.py'
     with subprocess.Popen([sys.executable, script, 'permutations', '12'],
