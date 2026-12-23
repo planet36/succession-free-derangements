@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: Steven Ward
 # SPDX-License-Identifier: MPL-2.0
 
+# pylint: disable=missing-module-docstring,missing-function-docstring
+
 import itertools
 import sys
 

@@ -7,8 +7,7 @@ PYTHONDIR ?= $(PREFIX)/lib/python
 
 MODULE = succession_free_derangements.py
 BIN = succession-free-derangements
-LINTED = $(MODULE) $(BIN) tests/test_matrices.py \
-	scratch/farthest-succession-free-derangements.py
+LINTED = $(MODULE) $(BIN) $(wildcard tests/*.py scratch/*.py)
 
 # There is nothing to build, but a parent Makefile may run these in every directory it builds.
 all:
