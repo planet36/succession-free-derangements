@@ -38,8 +38,8 @@ __version__ = '2026-12-11'
 import argparse
 import itertools
 import math
-import os
 import re
+import signal
 import sys
 from collections.abc import Iterator, Sequence
 
@@ -324,6 +324,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.modular and args.limit is not None:
         parser.error('--limit does not apply to --modular, which prints one matrix')
 
+    # Let a closed pipe end the program quietly, as it does for most commands.
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+
     try:
         if args.command == 'permutations':
             for p in itertools.islice(succession_free_derangements(args.n), args.limit):
@@ -336,15 +339,8 @@ def main(argv: list[str] | None = None) -> int:
                 if i:
                     print()
                 print(format_matrix(m), flush=True)
-        # Flush here so that a closed pipe raises inside the try, not at exit.
-        sys.stdout.flush()
     except ValueError as e:
         parser.error(str(e))
-    except BrokenPipeError:
-        # Python flushes stdout again at exit, which would raise a second time, so stdout has to
-        # point somewhere that accepts the write.
-        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
-        return 1
     except KeyboardInterrupt:
         # A shell reports 128 plus the signal number for a command that a signal stopped, and
         # SIGINT is 2.

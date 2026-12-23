@@ -5,6 +5,7 @@
 
 import functools
 import pathlib
+import signal
 import subprocess
 import sys
 
@@ -210,7 +211,7 @@ def test_cli_exits_quietly_when_the_pipe_closes():
         proc.stdout.close()
         # Leaving the with block waits for the child with no limit, so kill it first.
         try:
-            assert proc.wait(timeout=10) == 1
+            assert proc.wait(timeout=10) == -signal.SIGPIPE
         except subprocess.TimeoutExpired:
             proc.kill()
             raise
