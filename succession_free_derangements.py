@@ -161,66 +161,73 @@ def search_matrices(n: int) -> Iterator[Matrix]:
     return _search_matrices(n)
 
 
+# pylint: disable-next=too-many-locals
 def _search_matrices(n: int) -> Iterator[Matrix]:
     half = n // 2
-    identity = list(range(n))
-    top = [identity]
+    last = n - 1
 
-    # Placing the pair (a, b) in row k also places (b, a) in row n-1-k, its reversal.  So the
-    # search tracks unordered pairs across the top half, and each one may appear only once.
-    used = {frozenset(pair) for pair in itertools.pairwise(identity)}
+    # The rows of the top half.  Symmetry with row 0 and its reversal fixes both ends of each.
+    top = [list(range(n))] + [[k] + [-1] * (n - 2) + [last - k] for k in range(1, half)]
+    if half == 1:
+        yield top + [top[0][::-1]]
+        return
 
-    def next_rows(k: int) -> Iterator[list[int]]:
-        # Symmetry fixes each entry of row k that faces an earlier row or that row's
-        # reversal.  Only the middle positions k..n-1-k are left to choose, and -1 marks them
-        # until they are.
-        row = [-1] * n
-        for j, earlier in enumerate(top):
-            row[j] = earlier[k]
-            row[n - 1 - j] = earlier[n - 1 - k]
-        fixed = [v for v in row if v >= 0]
-        if len(set(fixed)) != len(fixed):
-            return
-        unused = set(identity) - set(fixed)
+    # Symmetry and the mirror rule fix every entry of row k outside the positions k..n-1-k.
+    # An entry chosen at one of those positions also appears in row i, or in row n-1-i if that
+    # is the one in the top half.
+    cells = [(k, i, min(i, last - i)) for k in range(1, half) for i in range(k, n - k)]
 
-        # The fixed entries after the middle are reached only once the middle is filled.  If two
-        # adjacent ones already form a used pair, every way of filling it fails, so this rules
-        # the row out before trying any.
-        if any(frozenset(row[i - 1:i + 1]) in used for i in range(n - k + 1, n)):
-            return
+    # Sets of values are bit masks.  in_row[r] holds the values placed so far in row r, and
+    # beside[a] holds the values placed next to a in any row.  A row's reversal is also a row,
+    # so the order of a pair does not matter, and each pair may be placed only once.
+    in_row = [(1 << r) | (1 << (last - r)) for r in range(half)]
+    beside = [0] * n
+    for a, b in itertools.pairwise(range(n)):
+        beside[a] |= 1 << b
+        beside[b] |= 1 << a
 
-        def extend(i: int) -> Iterator[list[int]]:
-            if i == n:
-                yield list(row)
-                return
-            is_free = k <= i <= n - 1 - k
-            for v in (sorted(unused) if is_free else [row[i]]):
-                # The row holds each value once, so a pair can only repeat one from another row.
-                if i and frozenset((row[i - 1], v)) in used:
-                    continue
-                if is_free:
-                    row[i] = v
-                    unused.remove(v)
-                yield from extend(i + 1)
-                if is_free:
-                    unused.add(v)
-                    row[i] = -1
+    def candidates(k: int, i: int, r: int) -> int:
+        # By symmetry, the value above this entry is next to it in row i.  Checking that pair
+        # now, instead of when the search reaches row i, is what keeps the search small.  At
+        # i = k, the entries to the left and above are the same one.
+        left, up = top[k][i - 1], top[k - 1][i]
+        if left == up and i != k:
+            return 0
+        return ~(in_row[k] | in_row[r] | beside[left] | beside[up]) & ((1 << n) - 1)
 
-        yield from extend(0)
+    def toggle(k: int, i: int, r: int) -> None:
+        # Record the entry at (k, i), or erase the record if it is already there.
+        v = top[k][i]
+        bit = 1 << v
+        in_row[k] ^= bit
+        if r != k:
+            in_row[r] ^= bit
+        left, up = top[k][i - 1], top[k - 1][i]
+        beside[v] ^= (1 << left) | (1 << up)
+        beside[left] ^= bit
+        if up != left:
+            beside[up] ^= bit
 
-    def add_rows(k: int) -> Iterator[Matrix]:
-        if k == half:
-            yield [list(row) for row in top] + [list(reversed(row)) for row in reversed(top)]
-            return
-        for row in next_rows(k):
-            pairs = {frozenset(pair) for pair in itertools.pairwise(row)}
-            used.update(pairs)
-            top.append(row)
-            yield from add_rows(k + 1)
-            top.pop()
-            used.difference_update(pairs)
-
-    yield from add_rows(1)
+    # Each entry holds the untried values for one cell.  As in _succession_free_derangements,
+    # a list instead of the call stack keeps n from being bounded by the recursion limit.
+    stack = [candidates(*cells[0])]
+    while stack:
+        untried = stack[-1]
+        if not untried:
+            stack.pop()
+            if stack:
+                toggle(*cells[len(stack) - 1])
+            continue
+        # Taking the lowest bit first tries the values in ascending order.
+        lowest = untried & -untried
+        stack[-1] ^= lowest
+        k, i, r = cell = cells[len(stack) - 1]
+        top[k][i] = top[r][k if i < half else last - k] = lowest.bit_length() - 1
+        if len(stack) == len(cells):
+            yield [row[:] for row in top] + [row[::-1] for row in reversed(top)]
+            continue
+        toggle(*cell)
+        stack.append(candidates(*cells[len(stack)]))
 
 
 # Trial division takes about sqrt(n) steps, and the matrix it guards has n*n entries, so it is

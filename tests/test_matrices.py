@@ -30,13 +30,13 @@ def saved(n):
     return parse_matrices((RESULTS / f'succession-free-derangements-{n}.txt').read_text())
 
 
-# Several tests search the same n, and the n = 10 search is the slowest step in the suite.
+# Several tests search the same n, so each result is kept.
 @functools.cache
 def searched(n):
     return list(search_matrices(n))
 
 
-@pytest.mark.parametrize('n', [2, 4, 6, 8, 10])
+@pytest.mark.parametrize('n', [2, 4, 6, 8, 10, 12])
 def test_search_reproduces_saved_results(n):
     assert searched(n) == saved(n)
 
@@ -46,7 +46,6 @@ def test_search_yields_only_valid_matrices(n):
     assert all(is_succession_free_matrix(m) for m in searched(n))
 
 
-# Searching for 12 is too slow for the tests, so check the saved file directly.
 def test_saved_results_for_12_are_valid():
     matrices = saved(12)
     assert len(matrices) == 482
