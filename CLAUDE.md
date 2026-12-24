@@ -14,7 +14,7 @@ This is a Python module that generates succession-free derangements and matrices
 
 ## Commands
 
-All the code is in one module, `succession_free_derangements.py`.  It has no runtime dependencies and needs Python 3.14 or later.  It is meant to be run or imported as a plain file, not installed as a package, so don't add packaging metadata.  The tests need pytest, and `pyproject.toml` holds only its settings.
+All the code is in one module, `succession_free_derangements.py`.  It has no runtime dependencies and needs Python 3.12 or later, which is where the `type` statement was added.  It is meant to be run or imported as a plain file, not installed as a package, so don't add packaging metadata.  The tests need pytest, and `pyproject.toml` holds only its settings.
 
 `make install` copies the module to `$(PREFIX)/lib/python/` and the wrapper to `$(PREFIX)/bin/`, with `PREFIX` defaulting to `~/.local`, and `make uninstall` removes them.  The module is copied alone, so nothing in it may refer to another file in the repo.  `make lint` ignores each linter's exit status, so read its output rather than the exit code.  The `all` target does nothing, and `clean` removes the Python and lint caches.  A parent Makefile that builds many directories runs those two in each one, so keep them.
 
