@@ -46,9 +46,11 @@ def test_search_yields_only_valid_matrices(n):
     assert all(is_succession_free_matrix(m) for m in searched(n))
 
 
-def test_saved_results_for_12_are_valid():
-    matrices = saved(12)
-    assert len(matrices) == 482
+# Searching for 14 is too slow for the tests, so check the saved file directly.
+@pytest.mark.parametrize('n, count', [(12, 482), (14, 336)])
+def test_saved_results_are_valid(n, count):
+    matrices = saved(n)
+    assert len(matrices) == count
     assert all(is_succession_free_matrix(m) for m in matrices)
 
 
@@ -122,7 +124,7 @@ def test_modular_matrix_rejects_bad_n(n):
         modular_matrix(n)
 
 
-@pytest.mark.parametrize('n', [2, 4, 6, 8, 10, 12])
+@pytest.mark.parametrize('n', [2, 4, 6, 8, 10, 12, 14])
 def test_format_matches_saved_files(n):
     text = (RESULTS / f'succession-free-derangements-{n}.txt').read_text()
     assert '\n\n'.join(format_matrix(m) for m in parse_matrices(text)) == text.strip()
