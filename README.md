@@ -24,7 +24,11 @@ python3 succession_free_derangements.py permutations 4
 python3 succession_free_derangements.py matrices 8
 python3 succession_free_derangements.py matrices 12 --limit 1
 python3 succession_free_derangements.py matrices 16 --modular
+pypy3 succession_free_derangements.py matrices 12
+pypy3 succession_free_derangements.py matrices 14
 ```
+
+PyPy is optional.  It runs the full searches for 12 and 14 much faster than CPython does, but smaller ones finish sooner under CPython.
 
 `permutations N` prints every succession-free derangement of `0..N-1`, one per line.  `matrices N` searches for every matrix of order `N`, which must be even and at least 2, and prints them separated by blank lines.  The search lists every matrix for 10 in under a second, but all 482 matrices for 12 take over half an hour.  `--limit LIMIT` stops either command after `LIMIT` results, so `matrices 12 --limit 1` finishes in a few seconds.
 
