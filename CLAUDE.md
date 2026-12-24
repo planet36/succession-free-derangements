@@ -42,7 +42,7 @@ The second section handles the matrices.  The module docstring holds the definit
 
 ## Results
 
-`results/succession-free-derangements-{2,4,6,8,10,12}.txt` are the known solutions in numpy's integer-array print format, one matrix per block, separated by blank lines.  `format_matrix` and `parse_matrices` write and read that format, and `matrices N` prints it.  The tests check that the search reproduces every file exactly, so a change to the format or to the search order will show up there.
+`results/succession-free-derangements-{2,4,6,8,10,12,14}.txt` are the known solutions in numpy's integer-array print format, one matrix per block, separated by blank lines.  `format_matrix` and `parse_matrices` write and read that format, and `matrices N` prints it.  The tests check that the search reproduces every file but the one for 14 exactly, so a change to the format or to the search order will show up there.  Searching for 14 is too slow for the tests, and they do not check its file, which holds 336 matrices.
 
 ## scratch/
 
