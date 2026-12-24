@@ -37,12 +37,12 @@ The module has a section for each kind, followed by the command-line interface. 
 
 The second section handles the matrices.  The module docstring holds the definition.  In short, for even `n`, every row is a permutation of `0..n-1`, row 0 is the identity, row `n-1-k` is row `k` reversed (the mirror rule), the matrix is symmetric, and no ordered pair of adjacent values appears in two rows.
 
-- `search_matrices(n)` backtracks one row at a time over the top half.  Symmetry fixes every entry of the next row except the middle ones.  Because each row's reversal is also a row, the search tracks unordered adjacent pairs, and each pair may appear once.  Every matrix for n = 10 takes under a second, and the first one for n = 12 takes a few seconds, but all 482 of them take over half an hour.
+- `search_matrices(n)` backtracks one entry at a time over the top half, row by row.  Symmetry fixes every entry of a row except the middle ones, and it also puts each chosen entry in a later row, next to the value above it.  The search checks that pair when it chooses the entry, which is what keeps it fast.  Because each row's reversal is also a row, the search tracks unordered adjacent pairs, and each pair may appear once.  Every matrix for n = 10 takes under a second, and the first one for n = 12 takes a few seconds, but all 482 of them take over half an hour.
 - `modular_matrix(n)` builds one matrix directly when `n+1` is prime, with entry `(k, i)` equal to `((k+1)(i+1) mod (n+1)) - 1`.  It is one of the saved n = 10 results.
 
 ## Results
 
-`results/succession-free-derangements-{2,4,6,8,10,12}.txt` are the known solutions in numpy's integer-array print format, one matrix per block, separated by blank lines.  `format_matrix` and `parse_matrices` write and read that format, and `matrices N` prints it.  The tests check that the search reproduces every file but the one for 12 exactly, so a change to the format or to the search order will show up there.  Searching for 12 is too slow for the tests, so they only check that its file round-trips through those two functions and holds 482 valid matrices.
+`results/succession-free-derangements-{2,4,6,8,10,12}.txt` are the known solutions in numpy's integer-array print format, one matrix per block, separated by blank lines.  `format_matrix` and `parse_matrices` write and read that format, and `matrices N` prints it.  The tests check that the search reproduces every file exactly, so a change to the format or to the search order will show up there.
 
 ## scratch/
 
