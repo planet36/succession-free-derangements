@@ -49,7 +49,7 @@ from collections.abc import Iterator, Sequence
 def is_derangement(p: Sequence[int], q: Sequence[int] | None = None) -> bool:
     """Return whether ``p`` and ``q`` differ at every position.
 
-    ``q`` defaults to the identity permutation.
+    ``q`` defaults to the identity permutation.  Otherwise, it must be as long as ``p``.
     """
     if q is None:
         q = range(len(p))
