@@ -152,7 +152,7 @@ def is_succession_free_matrix(m: Sequence[Sequence[int]]) -> bool:
 def search_matrices(n: int) -> Iterator[Matrix]:
     """Yield every succession-free derangement matrix of order ``n``.
 
-    Matrices come out in lexicographic order of their rows.  The count grows quickly with
+    Matrices come out in lexicographic order of their rows.  The search time grows quickly with
     ``n``.  Every matrix for n = 10 takes under a second, and the first one for n = 12 takes
     several seconds.
     """
