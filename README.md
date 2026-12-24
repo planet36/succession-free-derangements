@@ -28,7 +28,7 @@ python3 succession_free_derangements.py matrices 16 --modular
 
 `permutations N` prints every succession-free derangement of `0..N-1`, one per line.  `matrices N` searches for every matrix of order `N`, which must be even and at least 2, and prints them separated by blank lines.  The search lists every matrix for 10 in under a second, but all 482 matrices for 12 take over half an hour.  `--limit LIMIT` stops either command after `LIMIT` results, so `matrices 12 --limit 1` finishes in a few seconds.
 
-`--modular` skips the search and builds a single matrix directly, with entry `(k, i)` equal to `((k+1)(i+1) mod (N+1)) - 1`.  It requires `N+1` to be prime, and it reaches sizes the search cannot.
+`--modular` skips the search and builds a single matrix directly, with entry `(k, i)` equal to `((k+1)(i+1) mod (N+1)) - 1`.  It requires `N+1` to be prime.
 
 ## Installing
 
@@ -61,7 +61,7 @@ pytest tests/test_matrices.py -k modular  # tests whose names match
 - `succession-free-derangements` is a short script that imports the module and runs its command-line interface.
 - `Makefile` installs the module and the wrapper, lints them along with the tests and the scratch script, and removes the Python and lint caches.
 - `tests/` checks the generators against brute force and against the saved results.
-- `results/` holds the known matrices for every even order from 2 to 12 in the format that `matrices` prints.  The search reproduces the files for 2 through 10 exactly.
+- `results/` holds the known matrices for every even order from 2 to 12 in the format that `matrices` prints.  The search reproduces every file exactly.
 - `scratch/` holds a script that prints the succession-free derangements with the largest circular distance.
 - `COMMENT-STYLE.md` sets the rules for comments, docstrings, commit messages, and documentation.
 
