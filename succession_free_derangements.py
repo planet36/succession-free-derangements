@@ -153,8 +153,8 @@ def search_matrices(n: int) -> Iterator[Matrix]:
     """Yield every succession-free derangement matrix of order ``n``.
 
     Matrices come out in lexicographic order of their rows.  The search time grows quickly with
-    ``n``.  Every matrix for n = 10 takes under a second, and the first one for n = 12 takes
-    several seconds.
+    ``n``.  Every matrix for n = 12 takes under a second, but every one for n = 14 takes
+    several minutes.
     """
     # As in succession_free_derangements, the check stays outside the generator.
     _check_even(n)
