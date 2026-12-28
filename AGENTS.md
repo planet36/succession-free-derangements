@@ -8,7 +8,7 @@ This is a Python module that generates succession-free derangements and matrices
 
 ## Prose style
 
-Before writing any prose, including code comments and chat replies, read @COMMENT-STYLE.md and follow its rules.
+Before writing any prose, including code comments, commit messages, and chat replies, read @COMMENT-STYLE.md and follow its rules.
 
 `README.md` repeats the commands, install paths, search timings, and file layout for human readers, so a change to any of them belongs in both files.
 
