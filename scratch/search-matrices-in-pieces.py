@@ -33,9 +33,8 @@ from succession_free_derangements import (
     modular_matrix,
 )
 
-# A placement is one value tried in one cell.  The totals for 12 and 14 are exact, and the one
-# for 16 is an estimate with a standard error of 0.24%.
-TOTAL_PLACEMENTS = {12: 289_387, 14: 346_786_533, 16: 2_864_000_000_000}
+# A placement is one value tried in one cell.  These are the exact totals for a full search.
+TOTAL_PLACEMENTS = {12: 289_387, 14: 346_786_533, 16: 2_865_179_925_603}
 SECONDS_BETWEEN_REPORTS = 30
 
 type Prefix = tuple[int, ...]
@@ -308,8 +307,8 @@ def check(path: pathlib.Path, n: int, depth: int) -> bool:
     results = {
         f'all {len(prefixes)} pieces are present once':
             lines == len(prefixes) and offsets.keys() == set(prefixes),
-        f'{placements} placements are within 1% of {TOTAL_PLACEMENTS[n]}':
-            abs(placements / TOTAL_PLACEMENTS[n] - 1) <= 0.01,
+        f'{placements} placements were made, and {TOTAL_PLACEMENTS[n]} are expected':
+            placements == TOTAL_PLACEMENTS[n],
         'every matrix is valid': valid,
         'the matrices are strictly increasing': increasing,
         'the matrices are closed under the symmetry': closed,
