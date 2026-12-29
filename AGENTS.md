@@ -52,7 +52,7 @@ The second section handles the matrices.  The module docstring holds the definit
 
 `farthest-succession-free-derangements.py` imports the module and prints the succession-free derangements with the largest `circular_distance`.  It checks every one, so n = 12 takes about 2.5 minutes, and each step up in n takes about 10 times as long.
 
-`search-matrices-in-pieces.py` runs the full matrix search for n = 12, 14, or 16 on several cores.  It splits the search by the values of the first few cells, saves each finished piece to a file, and resumes from that file.  `--check` tests a finished file.  Run it with `pypy3`.  Every matrix for n = 14 takes about 3 seconds on 8 cores, but n = 16 took about 6 hours on 7 cores, so ask the user before starting that one.  It found 150,052 matrices.
+`search-matrices-in-pieces.py` runs the full matrix search for n = 12, 14, or 16 on several cores.  It splits the search by the values of the first few cells, saves each finished piece to a file, and resumes from that file.  `--check` tests a finished file.  `--print` prints the matrices in a file in order, in the same format as `matrices N`.  Run it with `pypy3`.  Every matrix for n = 14 takes about 3 seconds on 8 cores, but n = 16 took about 6 hours on 7 cores, so ask the user before starting that one.  It found 150,052 matrices.
 
 `split_search` in that script repeats the search in `search_matrices` as a single loop, which keeps it fast when it restarts for each piece.  A change to the search in one belongs in the other too.
 

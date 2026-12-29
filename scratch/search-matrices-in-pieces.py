@@ -29,6 +29,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 # pylint: disable-next=wrong-import-position
 from succession_free_derangements import (
     Matrix,
+    format_matrix,
     is_succession_free_matrix,
     modular_matrix,
 )
@@ -323,6 +324,25 @@ def check(path: pathlib.Path, n: int, depth: int) -> bool:
     return all(results.values())
 
 
+def print_matrices(path: pathlib.Path, n: int, depth: int) -> None:
+    """Print the matrices in ``path`` in order, in the format that the module prints."""
+    # Let a closed pipe end the program quietly, as it does for most commands.
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    with path.open('rb') as f:
+        check_header(path, f.readline(), {'n': n, 'depth': depth})
+        # A crash or a running search can leave the last line incomplete.
+        pieces = [json.loads(line) for line in f if line.endswith(b'\n')]
+    total = len(find_prefixes(n, depth)[0])
+    if len(pieces) != total:
+        print(f'warning: {path} holds only {len(pieces)} of {total} pieces', file=sys.stderr)
+    pieces.sort(key=lambda piece: piece['prefix'])
+    separator = ''
+    for piece in pieces:
+        for digits in piece['matrices']:
+            print(separator + format_matrix(decode(n, digits)))
+            separator = '\n'
+
+
 def main() -> int:
     """Run the command-line interface and return the exit status."""
     parser = argparse.ArgumentParser(description=(__doc__ or '').split('\n', 1)[0])
@@ -334,19 +354,26 @@ def main() -> int:
                         help='the number of processes (default: %(default)s)')
     parser.add_argument('-d', '--depth', type=int, choices=range(1, 9), default=5, metavar='D',
                         help='how many cells to fix in each piece, from 1 to 8 (default: 5)')
-    parser.add_argument('-c', '--check', action='store_true',
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument('-c', '--check', action='store_true',
                         help='check a finished search instead of searching')
+    action.add_argument('-p', '--print', action='store_true',
+                        help='print the matrices that a finished search found, separated by '
+                             'blank lines, instead of searching')
     args = parser.parse_args()
     if args.workers < 1:
         parser.error('--workers must be at least 1')
     try:
         if args.check:
             return 0 if check(args.file, args.n, args.depth) else 1
+        if args.print:
+            print_matrices(args.file, args.n, args.depth)
+            return 0
         search(args.file, args.n, args.depth, args.workers)
     except OSError as e:
         sys.exit(str(e))
     except KeyboardInterrupt:
-        if not args.check:
+        if not (args.check or args.print):
             print('stopped, and the same command resumes the search', file=sys.stderr)
         return 130
     return 0
