@@ -254,11 +254,13 @@ def search(path: pathlib.Path, n: int, depth: int, workers: int) -> None:
                 if now - reported >= SECONDS_BETWEEN_REPORTS or finished == len(prefixes):
                     reported = now
                     rate = (placements - placements_before) / (now - start)
-                    left = max(TOTAL_PLACEMENTS[n] - placements, 0) / rate / 3600
+                    left = max(TOTAL_PLACEMENTS[n] - placements, 0)
+                    # A piece can be a dead end with no placements, so the rate can be 0.
+                    time_left = f', {left / rate / 3600:.2f} h left' if rate else ''
                     print(f'{finished}/{len(prefixes)} pieces, '
                           f'{placements:.4g}/{TOTAL_PLACEMENTS[n]:.4g} placements, '
-                          f'{count} matrices, {(now - start) / 3600:.2f} h elapsed, '
-                          f'{left:.2f} h left', flush=True)
+                          f'{count} matrices, {(now - start) / 3600:.2f} h elapsed{time_left}',
+                          flush=True)
     print(f'finished with {count} matrices and {placements} placements')
 
 
