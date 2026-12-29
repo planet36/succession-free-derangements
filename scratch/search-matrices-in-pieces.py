@@ -236,7 +236,16 @@ def search(path: pathlib.Path, n: int, depth: int, workers: int) -> None:
         start = reported = time.monotonic()
         placements_before = placements
         with multiprocessing.Pool(workers, start_worker) as pool:
-            for record in pool.imap_unordered(search_piece, tasks):
+            started = set(multiprocessing.active_children())
+            results = pool.imap_unordered(search_piece, tasks)
+            while finished < len(prefixes):
+                try:
+                    record = results.next(timeout=SECONDS_BETWEEN_REPORTS)
+                except multiprocessing.TimeoutError:
+                    # The pool replaces a dead worker but never finishes the piece it had.
+                    if set(multiprocessing.active_children()) != started:
+                        sys.exit('a worker died, and the same command resumes the search')
+                    continue
                 append_record(f, record)
                 finished += 1
                 placements += record['placements']
