@@ -48,6 +48,8 @@ The second section handles the matrices.  The module docstring holds the definit
 
 `results/succession-free-derangements-{2,4,6,8,10,12,14}.txt` are the known solutions in numpy's integer-array print format, one matrix per block, separated by blank lines.  `format_matrix` and `parse_matrices` write and read that format, and `matrices N` prints it.  The tests check that the search reproduces every file but the one for 14 exactly, so a change to the format or to the search order will show up there.  Searching for 14 is too slow for the tests, so they only check that its file round-trips through those two functions and holds 336 valid matrices.
 
+`results/succession-free-derangements-16.txt.xz` holds the 150,052 matrices for n = 16 in the same format, compressed with `xz` because they take about 120 MB as text.  It was written with the `--print` option of `scratch/search-matrices-in-pieces.py`.  The tests do not read it, because checking it would take much longer than all the other tests together.
+
 ## scratch/
 
 `farthest-succession-free-derangements.py` imports the module and prints the succession-free derangements with the largest `circular_distance`.  It checks every one, so n = 12 takes about 2.5 minutes, and each step up in n takes about 10 times as long.

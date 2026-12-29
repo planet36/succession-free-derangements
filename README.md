@@ -65,7 +65,7 @@ pytest tests/test_matrices.py -k modular  # tests whose names match
 - `succession-free-derangements` is a short script that imports the module and runs its command-line interface.
 - `Makefile` installs the module and the wrapper, lints them along with the tests and the scratch scripts, and removes the Python and lint caches.
 - `tests/` checks the generators against brute force and against the saved results.
-- `results/` holds the known matrices for every even order from 2 to 14 in the format that `matrices` prints.  The search reproduces every file exactly.  A full search for 16 found 150,052 matrices, which are not included because they would take about 120 MB in that format.
+- `results/` holds the known matrices for every even order from 2 to 16 in the format that `matrices` prints.  The search reproduces every file exactly.  The file for 16 is compressed with `xz`, because its 150,052 matrices take about 120 MB as text.
 - `scratch/` holds two scripts.  `farthest-succession-free-derangements.py` prints the succession-free derangements with the largest circular distance.  `search-matrices-in-pieces.py` runs the full matrix search for 12, 14, or 16 on several cores, and it can resume after an interruption.  The search for 16 took about 6 hours under PyPy on 7 cores.
 - `COMMENT-STYLE.md` sets the rules for comments, docstrings, commit messages, and documentation.
 
