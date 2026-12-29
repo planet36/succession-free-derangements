@@ -339,12 +339,15 @@ def main() -> int:
     args = parser.parse_args()
     if args.workers < 1:
         parser.error('--workers must be at least 1')
-    if args.check:
-        return 0 if check(args.file, args.n, args.depth) else 1
     try:
+        if args.check:
+            return 0 if check(args.file, args.n, args.depth) else 1
         search(args.file, args.n, args.depth, args.workers)
+    except OSError as e:
+        sys.exit(str(e))
     except KeyboardInterrupt:
-        print('stopped, and the same command resumes the search', file=sys.stderr)
+        if not args.check:
+            print('stopped, and the same command resumes the search', file=sys.stderr)
         return 130
     return 0
 
