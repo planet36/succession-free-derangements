@@ -281,6 +281,8 @@ def check(path: pathlib.Path, n: int, depth: int) -> bool:
         check_header(path, f.readline(), {'n': n, 'depth': depth})
         offset = f.tell()
         for line in f:
+            if not line.endswith(b'\n'):
+                break  # A crash or a running search can leave the last line incomplete.
             record = json.loads(line)
             offsets[tuple(record['prefix'])] = offset
             placements += record['placements']
