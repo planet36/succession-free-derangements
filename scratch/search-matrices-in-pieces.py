@@ -190,7 +190,7 @@ def open_records(path: pathlib.Path, header: dict[str, int]) -> BinaryIO:
     f.seek(0)
     if not complete:
         # A crash can cut the header short, but anything else here is some other file.
-        if not (json.dumps(header) + '\n').encode().startswith(f.read()):
+        if not encode_record(header).startswith(f.read()):
             sys.exit(f'{path} was not written by this search')
         f.truncate(0)
         append_record(f, header)
@@ -210,9 +210,14 @@ def check_header(path: pathlib.Path, line: bytes, header: dict[str, int]) -> Non
         sys.exit(f'{path} starts with {line[:80]!r} instead of {json.dumps(header)}')
 
 
+def encode_record(record: dict[str, Any]) -> bytes:
+    """Return the line that holds ``record`` in the file."""
+    return json.dumps(record, separators=(',', ':')).encode() + b'\n'
+
+
 def append_record(f: BinaryIO, record: dict[str, Any]) -> None:
     """Append ``record`` to ``f`` and wait until it is on the disk."""
-    f.write(json.dumps(record, separators=(',', ':')).encode() + b'\n')
+    f.write(encode_record(record))
     f.flush()
     os.fsync(f.fileno())
 
